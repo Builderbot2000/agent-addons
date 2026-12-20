@@ -1,14 +1,25 @@
 # agent-addons
 
-A collection of add-ons that extend what Claude can do. Each add-on is self-contained and can be installed on its own.
+A collection of add-ons that extend what Claude can do. The repo is a plugin marketplace: you add it once, then install any of its plugins and receive updates when they change.
+
+## Installing
+
+**Claude desktop or claude.ai:** go to the Plugins page, choose **Add**, then **Add marketplace**, and enter `Builderbot2000/agent-addons`. Then install the plugins you want from it.
+
+**Claude Code:**
+
+```
+/plugin marketplace add Builderbot2000/agent-addons
+/plugin install <plugin>@builderbot-agent-addons
+```
+
+To get changes automatically, turn on auto-update for this marketplace under **Marketplaces** in `/plugin`. Otherwise, run `/plugin marketplace update builderbot-agent-addons`.
 
 ## Layout
 
-Each kind of add-on gets its own folder, and each add-on is a subfolder inside it. For example, a skill lives in `skills/<name>/`, and its instructions are in that folder's `SKILL.md`.
+- `.claude-plugin/marketplace.json` lists every plugin in the repo.
+- Each plugin lives in `plugins/<name>/`, with its own `.claude-plugin/plugin.json`, and its skills in `skills/<skill>/SKILL.md`.
 
-## Installing a skill
+To add a plugin, create its folder under `plugins/` and add an entry for it in `marketplace.json`.
 
-- **Claude app:** zip the skill's folder and add it as a skill.
-- **Claude Code:** copy the skill's folder into `~/.claude/skills/` to use it in all your projects, or into `.claude/skills/` inside a project to use it there only.
-
-Some skills need tools or connectors of their own. If so, the skill's `SKILL.md` lists them.
+Some plugins need tools or connectors of their own. If so, their skills list them.
