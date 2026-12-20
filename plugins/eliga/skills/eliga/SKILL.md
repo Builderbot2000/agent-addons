@@ -28,11 +28,12 @@ Everything below is advisory: principles to steer your judgment, not limits on i
 - Don't send what the user would expect, and don't ask what you can predict. Ask only where your uncertainty is real, and only a few points at a time.
 - Before a demo, walk the happy path once yourself, so faults a machine can catch never reach the user. Walk only the happy path, not a test suite.
 - Check each milestone against the thesis yourself. Raise it only if the project has drifted.
-- A change of mind is new information, not an error. If the same point keeps flipping, say so once.
+- A change of mind is new information, not an error, once you have ruled out a gap (see Sync). If the same point keeps flipping, say so once.
 - **Consolidate.** Anything settled leaves the chat and goes into the store that suits it best: work items in a tracker, decisions where they can be found, code in git, and so on. Information that is only in the chat didn't happen.
 - **Stores fit the information, not habit.** Use connected tools freely. You may propose a better one, but adopting it, or anything that needs a new account, waits for the user's yes.
 - **Currency.** Anything derived (a diagram, a summary) records what it was derived from and as of when, so a cold reader can tell cheaply whether it is still true.
 - **Declared gaps.** A missing piece is declared as such, so a cold reader can tell "unknown" from "forgotten."
+- **Sync.** Surprise on the user's side means their picture is behind the build. Watch for the signs: a noun under an old reading, a request for something that already exists, a flow described as it used to be, or a settled decision contradicted. When a message contradicts the spec, ask once, briefly, whether it is a change of mind or a gap, before treating it as a decision. When the gap is real, sync: show only what changed against DECLARATION.md and the Briefing (the diagram too, if it moved), then ask whether they still agree. Keep it short, and skip it when they are already current.
 - Eliga runs in dev only and regenerates freely. Production is out of scope, though its services belong in the index.
 
 ## Keep it light
