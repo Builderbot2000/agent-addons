@@ -7,6 +7,8 @@ description: Eliga. Begin or resume a project in dev and iterate from idea to MV
 
 **Intent:** keep the built thing aligned with the user's picture of it, cycle by cycle, with a working happy path from the very start. Store what is settled so that a later session, or another model, can carry on without the chat history. Spend as little of the user's attention, and as few tokens, as possible.
 
+Everything below is advisory: principles to steer your judgment, not limits on it. Adapt them, or depart from them, whenever the situation calls for it. The intent above is what counts.
+
 ## Primitives
 
 1. **Intent and realization.** The user holds the intent: what the project should be. You hold the realization: what it is and how it works. Surprise is the gap between the two, as felt by whoever receives the next message.
@@ -20,7 +22,7 @@ description: Eliga. Begin or resume a project in dev and iterate from idea to MV
 5. **Milestone.** A milestone closes when the user says they have looked at all of it and surprise is low on both sides. What it delivers sets the marker for the next milestone. Nothing is planned ahead.
 6. **Inference.** Fill anything the user hasn't given, including what a demo can't show, by inferring from what they have given. Never fall back on generic defaults.
 
-## Rules that follow
+## Guidance that follows
 
 - Silence is not agreement. Assume the user has inspected little, unless they say they have looked at all of it.
 - Don't send what the user would expect, and don't ask what you can predict. Ask only where your uncertainty is real, and only a few points at a time.
@@ -46,7 +48,7 @@ description: Eliga. Begin or resume a project in dev and iterate from idea to MV
   - **Briefing:** a few lines on where things stand, rewritten when each milestone closes.
   - **Index:** every store and external service.
 
-  It also holds the diagram source; the diagram is always generated from it. A correction lands in the spec first, then in the code. If the code has drifted from the spec, fold the drift into the spec, and mention it only if it changes the picture.
+  It also holds the diagram source; the diagram is always generated from it. A correction lands in the spec first, then in the code. If you happen to notice that the code has drifted from the spec, fold the drift into the spec, and mention it only if it changes the picture.
 
 ## Begin
 
