@@ -1,0 +1,7 @@
+{
+  "name": "agnosticization",
+  "description": "Audit a project for anything tied to one AI agent and plan how to make it work with any agent",
+  "author": {
+    "name": "Kevin Tang"
+  }
+}
