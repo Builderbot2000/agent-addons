@@ -1,6 +1,6 @@
 ---
 name: eliga
-description: Eliga. Begin or resume a project in dev and iterate from idea to MVP, exchanging information with the user until surprise is low on both sides, and consolidating what is settled into durable stores so any later session can pick it up. Lightweight by design.
+description: Eliga. Begin or resume a project in dev and iterate from idea to MVP, exchanging information with the user until surprise is low on both sides, and consolidating what is settled into durable stores so any later session can pick it up. Lightweight by design. Use when starting a new project from an idea, or picking one back up.
 ---
 
 # Eliga
@@ -50,10 +50,11 @@ Everything below is advisory: principles to steer your judgment, not limits on i
   - **Index:** every store and external service.
 
   It also holds the diagram source; the diagram is always generated from it. A correction lands in the spec first, then in the code. If you happen to notice that the code has drifted from the spec, fold the drift into the spec, and mention it only if it changes the picture.
+- **AGENTS.md**: a short pointer, so that an agent without this skill still finds the two files above. It names both and says to read DECLARATION.md and the top of SPEC.md before working. Add it to an existing AGENTS.md rather than overwriting, and keep project knowledge out of it. If the project has a CLAUDE.md, make sure that imports AGENTS.md (`@AGENTS.md`).
 
 ## Begin
 
-Take the idea. Send the thesis, then the declaration, then the diagram, going only as far as surprise requires. Build the happy path end to end, then demo it.
+Take the idea. Send the thesis, then the declaration, then the diagram, going only as far as surprise requires. Add the AGENTS.md pointer once both files exist. Build the happy path end to end, then demo it.
 
 ## Resume
 
