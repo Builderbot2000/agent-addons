@@ -34,10 +34,10 @@ Run from the project root. The search includes hidden and git-ignored files, sin
 ```bash
 find . \( -name .git -o -name node_modules -o -name vendor -o -name dist -o -name build -o -name .venv -o -name venv -o -name target \) -prune -o \
   \( -iname 'AGENTS*.md' -o -iname 'CLAUDE*.md' -o -iname 'GEMINI*.md' -o -name 'SKILL.md' -o -name 'CONVENTIONS.md' \
-  -o -name '.mcp.json' -o -name 'mcp.json' -o -name 'opencode.json*' -o -name 'gemini-extension.json' \
+  -o -name '.mcp.json' -o -name 'mcp.json' -o -name 'opencode.json*' -o -name 'gemini-extension.json' -o -name 'plugin.json' -o -name 'marketplace.json' \
   -o -name '.cursorrules' -o -name '.windsurfrules' -o -name '.clinerules' -o -name '.roomodes' -o -name '.goosehints' -o -name '.rules' -o -name '.aider*' \
   -o -name 'copilot-*' -o -name '*.instructions.md' -o -name '*.prompt.md' -o -name '*.agent.md' -o -name '*.chatmode.md' \
-  -o -path '*/.claude/*' -o -path '*/.claude-plugin/*' -o -path '*/.codex/*' -o -path '*/.agents/*' -o -path '*/.cursor/*' -o -path '*/.gemini/*' \
+  -o -path '*/.claude/*' -o -path '*/.claude-plugin/*' -o -path '*/.codex/*' -o -path '*/.codex-plugin/*' -o -path '*/.agents/*' -o -path '*/.cursor/*' -o -path '*/.cursor-plugin/*' -o -path '*/.github/plugin/*' -o -path '*/.gemini/*' \
   -o -path '*/.windsurf/*' -o -path '*/.clinerules/*' -o -path '*/.roo/*' -o -path '*/.kiro/*' -o -path '*/.junie/*' -o -path '*/.opencode/*' \
   -o -path '*/.continue/*' -o -path '*/.augment/*' -o -path '*/.amazonq/*' \) \
   \( -type f -o -type l \) -print | sort
@@ -49,11 +49,11 @@ Note symlinks and imports. A file that resolves to shared content is an adapter,
 
 ## Step 3: Scan contents
 
-On a large project, get counts per file first, then read the matches. The filter hides common key formats, but it isn't complete, so still check output before quoting it.
+On a large project, get counts per file first, then read the matches. The filter hides common key formats, but it isn't complete, so still check output before quoting it. Without a POSIX shell, search for the same patterns with whatever search you have, skip the same folders, and redact by hand.
 
 ```bash
 redact() { sed -E "s/(sk-|ghp_|github_pat_|xox[a-z]-|AIza)[A-Za-z0-9_-]{8,}/[REDACTED]/g; s/((KEY|TOKEN|SECRET)[\"']?[ ]*[:=][ ]*[\"']?)[A-Za-z0-9_-]{16,}/\1[REDACTED]/g"; }
-scan() { grep -rnIE --exclude-dir={.git,node_modules,vendor,dist,build,.venv,venv,target} --exclude='*.lock' --exclude='package-lock.json' --exclude='pnpm-lock.yaml' --exclude='.env*' -e "${1}" . | redact | cut -c1-220; }
+scan() { grep -rnIE --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=vendor --exclude-dir=dist --exclude-dir=build --exclude-dir=.venv --exclude-dir=venv --exclude-dir=target --exclude='*.lock' --exclude='package-lock.json' --exclude='pnpm-lock.yaml' --exclude='.env*' -e "${1}" . | redact | cut -c1-220; }
 
 # A. Agent-only tool names
 scan '\b(TodoWrite|TaskCreate|AskUserQuestion|ExitPlanMode|WebFetch|WebSearch|NotebookEdit|MultiEdit|subagent_type|apply_patch|update_plan)\b|\b(Task|Agent|Skill|Read|Edit|Write|Bash|Grep|Glob) tool\b|mcp__[a-zA-Z]'
