@@ -29,7 +29,13 @@ copilot plugin marketplace add Builderbot2000/agent-addons
 copilot plugin install <plugin>@builderbot-agent-addons
 ```
 
-**Gemini CLI** installs one skill at a time:
+**Antigravity CLI** installs each plugin from its own link:
+
+```
+agy plugin install https://github.com/Builderbot2000/agent-addons/tree/main/plugins/<plugin>
+```
+
+**Gemini CLI** installs one skill at a time. Google now limits it to paid API keys and enterprise licenses, so most Gemini users need Antigravity instead:
 
 ```
 gemini skills install https://github.com/Builderbot2000/agent-addons --path plugins/<plugin>/skills/<skill>
